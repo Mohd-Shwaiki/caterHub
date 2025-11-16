@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CaterHub B2B - Compliant Catering Marketplace</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+
+<body><!-- Landing Page -->
+  <div id="landing" class="screen active">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo" id="app-title">CaterHub B2B</a>
+          <div class="nav-links"><a href="#" class="nav-link" onclick="showScreen('login')">Login</a> <a href="#"
+              class="btn btn-primary" onclick="showScreen('register')">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1 id="hero-title">Find Compliant Catering Providers for Your Corporate Events in Jordan</h1>
+          <p id="hero-subtitle">All providers are vetted for Jordan e-Invoice (الفوترة الإلكترونية), tax compliance, and
+            health certificates.</p>
+          <div class="hero-cta"><a href="#" class="btn btn-primary" id="org-cta"
+              onclick="showScreen('register', 'organization')">Register as Organization</a> <a href="#"
+              class="btn btn-secondary" id="provider-cta" onclick="showScreen('register', 'provider')">Register as
+              Provider</a>
+          </div>
+        </div>
+      </section>
+      <section class="features">
+        <div class="container">
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                🛡️
+              </div>
+              <h3>Compliance Verified</h3>
+              <p>All providers verified for tax compliance, e-Invoice system, and health certificates</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                🏢
+              </div>
+              <h3>Corporate Focus</h3>
+              <p>Designed specifically for B2B corporate catering needs and events</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                📋
+              </div>
+              <h3>Streamlined Process</h3>
+              <p>Post tenders, receive proposals, and award contracts all in one platform</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div><!-- Registration Page -->
+  <div id="register" class="screen">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Create Account</h2>
+          <p>Join CaterHub B2B marketplace</p>
+        </div>
+        <form onsubmit="handleRegister(event)">
+          <div class="form-group"><label class="form-label" for="reg-name">Full Name</label> <input type="text"
+              id="reg-name" class="form-input" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="reg-email">Email Address</label> <input type="email"
+              id="reg-email" class="form-input" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="reg-password">Password</label> <input type="password"
+              id="reg-password" class="form-input" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="reg-role">Register as</label> <select id="reg-role"
+              class="form-input" required>
+              <option value="">Select role</option>
+              <option value="organization">Organization</option>
+              <option value="provider">Catering Provider</option>
+            </select>
+          </div><button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">Create
+            Account</button>
+          <p style="text-align: center; color: #64748b;">Already have an account? <a href="#"
+              onclick="showScreen('login')" style="color: #FF7A00;">Login here</a></p>
+        </form>
+      </div>
+    </div>
+  </div><!-- Login Page -->
+  <div id="login" class="screen">
+    <div class="auth-container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2>Welcome Back</h2>
+          <p>Login to your CaterHub account</p>
+        </div>
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group"><label class="form-label" for="login-email">Email Address</label> <input type="email"
+              id="login-email" class="form-input" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="login-password">Password</label> <input type="password"
+              id="login-password" class="form-input" required>
+          </div><button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 1rem;">Login</button>
+          <p style="text-align: center; color: #64748b;">Don't have an account? <a href="#"
+              onclick="showScreen('register')" style="color: #FF7A00;">Create account</a></p>
+        </form>
+      </div>
+    </div>
+  </div><!-- Organization Dashboard -->
+  <div id="org-dashboard" class="screen">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo">CaterHub B2B</a>
+          <div class="nav-links"><span>Welcome, Acme Corp</span> <a href="#" class="nav-link"
+              onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="#" onclick="showScreen('create-tender')">Create Tender</a></li>
+        <li><a href="#" onclick="showScreen('my-tenders')">My Tenders</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <main class="main-content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">
+            3
+          </div>
+          <div class="stat-label">
+            Open Tenders
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">
+            7
+          </div>
+          <div class="stat-label">
+            Awarded Tenders
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">
+            15
+          </div>
+          <div class="stat-label">
+            Total Proposals
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Recent Tenders</h2><a href="#" class="btn btn-primary" onclick="showScreen('create-tender')">Create New
+          Tender</a>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Tender Title</th>
+            <th>Event Date</th>
+            <th>Guests</th>
+            <th>Status</th>
+            <th>Proposals</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Annual Board Meeting Lunch</td>
+            <td>Dec 15, 2024</td>
+            <td>25</td>
+            <td><span class="badge badge-success">Open</span></td>
+            <td>3</td>
+            <td><a href="#" class="btn btn-secondary" onclick="showScreen('tender-details-org')">View</a></td>
+          </tr>
+          <tr>
+            <td>Holiday Party Catering</td>
+            <td>Dec 20, 2024</td>
+            <td>100</td>
+            <td><span class="badge badge-warning">Awarded</span></td>
+            <td>8</td>
+            <td><a href="#" class="btn btn-secondary">View</a></td>
+          </tr>
+          <tr>
+            <td>Client Meeting Breakfast</td>
+            <td>Dec 10, 2024</td>
+            <td>12</td>
+            <td><span class="badge badge-success">Open</span></td>
+            <td>2</td>
+            <td><a href="#" class="btn btn-secondary">View</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div><!-- Provider Dashboard -->
+  <div id="provider-dashboard" class="screen">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo">CaterHub B2B</a>
+          <div class="nav-links"><span>Welcome, Amman Kitchen</span> <a href="#" class="nav-link"
+              onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" class="active">Dashboard</a></li>
+        <li><a href="#" onclick="showScreen('compliance-profile')">Compliance Profile</a></li>
+        <li><a href="#" onclick="showScreen('open-tenders')">Open Tenders</a></li>
+        <li><a href="#" onclick="showScreen('my-proposals')">My Proposals</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <main class="main-content">
+      <div class="card" style="margin-bottom: 2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h3 style="margin: 0 0 0.5rem 0;">Compliance Status</h3>
+            <div class="badge badge-success">
+              ✔ Fully Compliant
+            </div>
+          </div><a href="#" class="btn btn-secondary" onclick="showScreen('compliance-profile')">Update Profile</a>
+        </div>
+      </div>
+      <h2>Open Tenders Available</h2>
+      <div class="tender-grid">
+        <div class="tender-card">
+          <h3>Annual Board Meeting Lunch</h3>
+          <p>Corporate lunch for board meeting with dietary requirements consideration.</p>
+          <div class="tender-meta"><span>📅 Dec 15, 2024</span> <span>👥 25 guests</span> <span class="tender-budget">💰
+              $500-800</span>
+          </div>
+          <div style="margin-top: 1rem;"><a href="#" class="btn btn-primary"
+              onclick="showScreen('tender-details-provider')">View Details</a>
+          </div>
+        </div>
+        <div class="tender-card">
+          <h3>Client Meeting Breakfast</h3>
+          <p>Professional breakfast setup for important client meeting.</p>
+          <div class="tender-meta"><span>📅 Dec 10, 2024</span> <span>👥 12 guests</span> <span class="tender-budget">💰
+              $200-350</span>
+          </div>
+          <div style="margin-top: 1rem;"><a href="#" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div><!-- Compliance Profile -->
+  <div id="compliance-profile" class="screen">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo">CaterHub B2B</a>
+          <div class="nav-links"><span>Amman Kitchen</span> <a href="#" class="nav-link" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showScreen('provider-dashboard')">Dashboard</a></li>
+        <li><a href="#" class="active">Compliance Profile</a></li>
+        <li><a href="#" onclick="showScreen('open-tenders')">Open Tenders</a></li>
+        <li><a href="#" onclick="showScreen('my-proposals')">My Proposals</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Compliance Profile</h2>
+        <div class="badge badge-success">
+          ✔ Fully Compliant
+        </div>
+      </div>
+      <div class="card">
+        <form onsubmit="saveCompliance(event)">
+          <div class="form-group"><label class="form-label" for="kitchen-name">Kitchen Name</label> <input type="text"
+              id="kitchen-name" class="form-input" value="Amman Kitchen" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="kitchen-type">Kitchen Type</label> <select
+              id="kitchen-type" class="form-input" required>
+              <option value="restaurant">Restaurant</option>
+              <option value="catering" selected>Catering Service</option>
+              <option value="bakery">Bakery</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="city">City</label> <select id="city" class="form-input"
+              required>
+              <option value="amman" selected>Amman</option>
+              <option value="zarqa">Zarqa</option>
+              <option value="irbid">Irbid</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="tax-number">Tax Number</label> <input type="text"
+              id="tax-number" class="form-input" value="123456789" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="trade-license">Trade License Number</label> <input
+              type="text" id="trade-license" class="form-input" value="TL-2024-001" required>
+          </div>
+          <div class="form-group"><label class="form-label">Jordan e-Invoice System</label>
+            <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;"><label
+                style="display: flex; align-items: center; gap: 0.5rem;"> <input type="radio" name="einvoice"
+                  value="enabled" checked> <span>✅ Enabled</span> </label> <label
+                style="display: flex; align-items: center; gap: 0.5rem;"> <input type="radio" name="einvoice"
+                  value="disabled"> <span>❌ Not Enabled</span> </label>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label" for="health-cert">Health Certificate Expiry</label> <input
+              type="date" id="health-cert" class="form-input" value="2025-06-15" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="min-order">Minimum Order Amount (JOD)</label> <input
+              type="number" id="min-order" class="form-input" value="100" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="max-capacity">Maximum Capacity (guests)</label> <input
+              type="number" id="max-capacity" class="form-input" value="200" required>
+          </div><button type="submit" class="btn btn-success">Save Profile</button>
+        </form>
+      </div>
+    </main>
+  </div><!-- Create Tender -->
+  <div id="create-tender" class="screen">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo">CaterHub B2B</a>
+          <div class="nav-links"><span>Acme Corp</span> <a href="#" class="nav-link" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showScreen('org-dashboard')">Dashboard</a></li>
+        <li><a href="#" class="active">Create Tender</a></li>
+        <li><a href="#" onclick="showScreen('my-tenders')">My Tenders</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <main class="main-content">
+      <h2>Create New Tender</h2>
+      <div class="card">
+        <form onsubmit="createTender(event)">
+          <div class="form-group"><label class="form-label" for="event-title">Event Title</label> <input type="text"
+              id="event-title" class="form-input" placeholder="e.g., Annual Board Meeting Lunch" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="event-date">Event Date</label> <input type="date"
+              id="event-date" class="form-input" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="location">Location</label> <input type="text"
+              id="location" class="form-input" placeholder="e.g., Acme Corp Headquarters, Amman" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="guests">Expected Guests</label> <input type="number"
+              id="guests" class="form-input" placeholder="e.g., 25" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group"><label class="form-label" for="budget-min">Budget Min (JOD)</label> <input
+                type="number" id="budget-min" class="form-input" placeholder="500" required>
+            </div>
+            <div class="form-group"><label class="form-label" for="budget-max">Budget Max (JOD)</label> <input
+                type="number" id="budget-max" class="form-input" placeholder="800" required>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label" for="dietary">Dietary Requirements</label> <textarea
+              id="dietary" class="form-input" rows="3"
+              placeholder="e.g., Vegetarian options required, No nuts"></textarea>
+          </div><button type="submit" class="btn btn-primary">Post Tender</button>
+        </form>
+      </div>
+    </main>
+  </div><!-- Tender Details (Organization View) -->
+  <div id="tender-details-org" class="screen">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo">CaterHub B2B</a>
+          <div class="nav-links"><span>Acme Corp</span> <a href="#" class="nav-link" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showScreen('org-dashboard')">Dashboard</a></li>
+        <li><a href="#" onclick="showScreen('create-tender')">Create Tender</a></li>
+        <li><a href="#" onclick="showScreen('my-tenders')">My Tenders</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <main class="main-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2>Annual Board Meeting Lunch</h2>
+        <div class="badge badge-success">
+          Open
+        </div>
+      </div>
+      <div class="card" style="margin-bottom: 2rem;">
+        <h3>Tender Information</h3>
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div><strong>Event Date:</strong><br>
+            December 15, 2024
+          </div>
+          <div><strong>Location:</strong><br>
+            Acme Corp Headquarters, Amman
+          </div>
+          <div><strong>Guests:</strong><br>
+            25 people
+          </div>
+          <div><strong>Budget:</strong><br>
+            500-800 JOD
+          </div>
+        </div>
+        <div style="margin-top: 1rem;"><strong>Dietary Requirements:</strong><br>
+          Vegetarian options required, No nuts
+        </div>
+      </div>
+      <h3>Received Proposals (3)</h3>
+      <div class="proposal-grid">
+        <div class="proposal-card">
+          <div class="proposal-header">
+            <div>
+              <h4>Amman Kitchen</h4>
+              <div class="badge badge-success">
+                ✔ Fully Compliant
+              </div>
+            </div>
+            <div class="proposal-price">
+              650 JOD
+            </div>
+          </div>
+          <p><strong>Menu:</strong> Mediterranean lunch buffet with vegetarian options, fresh salads, grilled meats</p>
+          <p><strong>Notes:</strong> Includes setup, service staff, and cleanup</p><button class="btn btn-success"
+            onclick="acceptProposal('Amman Kitchen')">Accept Proposal</button>
+        </div>
+        <div class="proposal-card">
+          <div class="proposal-header">
+            <div>
+              <h4>Royal Catering</h4>
+              <div class="badge badge-success">
+                ✔ Fully Compliant
+              </div>
+            </div>
+            <div class="proposal-price">
+              720 JOD
+            </div>
+          </div>
+          <p><strong>Menu:</strong> Premium corporate lunch with international cuisine, vegetarian and vegan options</p>
+          <p><strong>Notes:</strong> Premium service with white-glove setup</p><button class="btn btn-secondary">Accept
+            Proposal</button>
+        </div>
+        <div class="proposal-card">
+          <div class="proposal-header">
+            <div>
+              <h4>Fresh Bites</h4>
+              <div class="badge badge-warning">
+                ⚠ Pending Compliance
+              </div>
+            </div>
+            <div class="proposal-price">
+              580 JOD
+            </div>
+          </div>
+          <p><strong>Menu:</strong> Healthy lunch options with organic ingredients, full vegetarian menu</p>
+          <p><strong>Notes:</strong> Eco-friendly packaging and service</p><button class="btn btn-secondary"
+            disabled>Accept Proposal</button>
+        </div>
+      </div>
+    </main>
+  </div><!-- Tender Details (Provider View) -->
+  <div id="tender-details-provider" class="screen">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo">CaterHub B2B</a>
+          <div class="nav-links"><span>Amman Kitchen</span> <a href="#" class="nav-link" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showScreen('provider-dashboard')">Dashboard</a></li>
+        <li><a href="#" onclick="showScreen('compliance-profile')">Compliance Profile</a></li>
+        <li><a href="#" onclick="showScreen('open-tenders')">Open Tenders</a></li>
+        <li><a href="#" onclick="showScreen('my-proposals')">My Proposals</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <main class="main-content">
+      <h2>Annual Board Meeting Lunch</h2>
+      <div class="card" style="margin-bottom: 2rem;">
+        <h3>Tender Information</h3>
+        <div
+          style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+          <div><strong>Organization:</strong><br>
+            Acme Corp
+          </div>
+          <div><strong>Event Date:</strong><br>
+            December 15, 2024
+          </div>
+          <div><strong>Location:</strong><br>
+            Acme Corp Headquarters, Amman
+          </div>
+          <div><strong>Guests:</strong><br>
+            25 people
+          </div>
+          <div><strong>Budget:</strong><br>
+            500-800 JOD
+          </div>
+        </div>
+        <div style="margin-top: 1rem;"><strong>Dietary Requirements:</strong><br>
+          Vegetarian options required, No nuts
+        </div>
+      </div>
+      <div class="card">
+        <h3>Submit Your Proposal</h3>
+        <form onsubmit="submitProposal(event)">
+          <div class="form-group"><label class="form-label" for="price-quote">Price Quote (JOD)</label> <input
+              type="number" id="price-quote" class="form-input" placeholder="650" required>
+          </div>
+          <div class="form-group"><label class="form-label" for="menu-summary">Menu Summary</label> <textarea
+              id="menu-summary" class="form-input" rows="4" placeholder="Describe your proposed menu..."
+              required></textarea>
+          </div>
+          <div class="form-group"><label class="form-label" for="proposal-notes">Additional Notes</label> <textarea
+              id="proposal-notes" class="form-input" rows="3" placeholder="Any additional information..."></textarea>
+          </div><button type="submit" class="btn btn-primary">Submit Proposal</button>
+        </form>
+      </div>
+    </main>
+  </div><!-- My Proposals -->
+  <div id="my-proposals" class="screen">
+    <header class="header">
+      <div class="container">
+        <div class="header-content"><a href="#" class="logo">CaterHub B2B</a>
+          <div class="nav-links"><span>Amman Kitchen</span> <a href="#" class="nav-link" onclick="logout()">Logout</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar">
+      <ul class="sidebar-nav">
+        <li><a href="#" onclick="showScreen('provider-dashboard')">Dashboard</a></li>
+        <li><a href="#" onclick="showScreen('compliance-profile')">Compliance Profile</a></li>
+        <li><a href="#" onclick="showScreen('open-tenders')">Open Tenders</a></li>
+        <li><a href="#" class="active">My Proposals</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+    <main class="main-content">
+      <h2>My Proposals</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Tender Title</th>
+            <th>Organization</th>
+            <th>Price Quote</th>
+            <th>Status</th>
+            <th>Submitted</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Annual Board Meeting Lunch</td>
+            <td>Acme Corp</td>
+            <td>650 JOD</td>
+            <td><span class="badge badge-warning">Under Review</span></td>
+            <td>Dec 1, 2024</td>
+            <td><a href="#" class="btn btn-secondary">View Tender</a></td>
+          </tr>
+          <tr>
+            <td>Holiday Party Catering</td>
+            <td>Tech Solutions Ltd</td>
+            <td>1,200 JOD</td>
+            <td><span class="badge badge-success">Accepted</span></td>
+            <td>Nov 28, 2024</td>
+            <td><a href="#" class="btn btn-secondary">View Details</a></td>
+          </tr>
+          <tr>
+            <td>Team Building Event</td>
+            <td>Marketing Pro</td>
+            <td>800 JOD</td>
+            <td><span class="badge" style="background-color: #fee2e2; color: #991b1b;">Rejected</span></td>
+            <td>Nov 25, 2024</td>
+            <td><a href="#" class="btn btn-secondary">View Feedback</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+  <script>
+    // Configuration object for editable features
+    const defaultConfig = {
+      app_title: "CaterHub B2B",
+      hero_title: "Find Compliant Catering Providers for Your Corporate Events in Jordan",
+      hero_subtitle: "All providers are vetted for Jordan e-Invoice (الفوترة الإلكترونية), tax compliance, and health certificates.",
+      org_cta_text: "Register as Organization",
+      provider_cta_text: "Register as Provider"
+    };
+
+    // Current user state
+    let currentUser = null;
+    let currentRole = null;
+
+    // Screen management
+    function showScreen(screenId, role = null) {
+      // Hide all screens
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+
+      // Show target screen
+      document.getElementById(screenId).classList.add('active');
+
+      // Set registration role if provided
+      if (role && screenId === 'register') {
+        document.getElementById('reg-role').value = role;
+      }
+    }
+
+    // Authentication handlers
+    function handleRegister(event) {
+      event.preventDefault();
+      const name = document.getElementById('reg-name').value;
+      const email = document.getElementById('reg-email').value;
+      const role = document.getElementById('reg-role').value;
+
+      currentUser = { name, email, role };
+      currentRole = role;
+
+      // Redirect to appropriate dashboard
+      if (role === 'organization') {
+        showScreen('org-dashboard');
+      } else {
+        showScreen('provider-dashboard');
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const email = document.getElementById('login-email').value;
+
+      // Mock login - determine role based on email
+      if (email.includes('provider') || email.includes('kitchen')) {
+        currentRole = 'provider';
+        showScreen('provider-dashboard');
+      } else {
+        currentRole = 'organization';
+        showScreen('org-dashboard');
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      currentRole = null;
+      showScreen('landing');
+    }
+
+    // Form handlers
+    function createTender(event) {
+      event.preventDefault();
+      // Mock success message
+      const successMessage = document.createElement('div');
+      successMessage.innerHTML = '<div style="background: #dcfce7; color: #166534; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">✅ Tender created successfully!</div>';
+      event.target.parentNode.insertBefore(successMessage, event.target);
+
+      setTimeout(() => {
+        successMessage.remove();
+        showScreen('org-dashboard');
+      }, 2000);
+    }
+
+    function submitProposal(event) {
+      event.preventDefault();
+      // Mock success message
+      const successMessage = document.createElement('div');
+      successMessage.innerHTML = '<div style="background: #dcfce7; color: #166534; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">✅ Proposal submitted successfully!</div>';
+      event.target.parentNode.insertBefore(successMessage, event.target);
+
+      setTimeout(() => {
+        successMessage.remove();
+        showScreen('my-proposals');
+      }, 2000);
+    }
+
+    function saveCompliance(event) {
+      event.preventDefault();
+      // Mock success message
+      const successMessage = document.createElement('div');
+      successMessage.innerHTML = '<div style="background: #dcfce7; color: #166534; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">✅ Compliance profile updated successfully!</div>';
+      event.target.parentNode.insertBefore(successMessage, event.target);
+
+      setTimeout(() => {
+        successMessage.remove();
+      }, 2000);
+    }
+
+    function acceptProposal(providerName) {
+      // Mock acceptance
+      const button = event.target;
+      button.textContent = 'Accepted!';
+      button.classList.remove('btn-success');
+      button.classList.add('btn-secondary');
+      button.disabled = true;
+
+      // Show success message
+      const successMessage = document.createElement('div');
+      successMessage.innerHTML = `<div style="background: #dcfce7; color: #166534; padding: 1rem; border-radius: 8px; margin: 1rem 0;">✅ Proposal from ${providerName} accepted!</div>`;
+      button.parentNode.appendChild(successMessage);
+    }
+
+    // Element SDK implementation
+    async function onConfigChange(config) {
+      // Update app title
+      const appTitleElement = document.getElementById('app-title');
+      if (appTitleElement) {
+        appTitleElement.textContent = config.app_title || defaultConfig.app_title;
+      }
+
+      // Update hero title
+      const heroTitleElement = document.getElementById('hero-title');
+      if (heroTitleElement) {
+        heroTitleElement.textContent = config.hero_title || defaultConfig.hero_title;
+      }
+
+      // Update hero subtitle
+      const heroSubtitleElement = document.getElementById('hero-subtitle');
+      if (heroSubtitleElement) {
+        heroSubtitleElement.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      }
+
+      // Update CTA buttons
+      const orgCtaElement = document.getElementById('org-cta');
+      if (orgCtaElement) {
+        orgCtaElement.textContent = config.org_cta_text || defaultConfig.org_cta_text;
+      }
+
+      const providerCtaElement = document.getElementById('provider-cta');
+      if (providerCtaElement) {
+        providerCtaElement.textContent = config.provider_cta_text || defaultConfig.provider_cta_text;
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["app_title", config.app_title || defaultConfig.app_title],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["org_cta_text", config.org_cta_text || defaultConfig.org_cta_text],
+        ["provider_cta_text", config.provider_cta_text || defaultConfig.provider_cta_text]
+      ]);
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+  <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'99f52853742c6599',t:'MTc2MzI3NjkxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
